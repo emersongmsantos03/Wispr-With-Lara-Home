@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Lock, Paperclip, Send } from 'lucide-react'
-import {
-  LARA_AVATAR_URL,
-  getGreeting,
-  quickActions,
-  type ChatMessage,
-  type QuickAction,
-} from '../data/mockData'
+import { ArrowUp, Paperclip } from 'lucide-react'
+import laraLogo from '../assets/lara-logo.png'
+import { LARA_AVATAR_URL, quickActions, type ChatMessage, type QuickAction } from '../data/mockData'
 import MessageBubble from './MessageBubble'
 import QuickActions from './QuickActions'
 import TypingIndicator from './TypingIndicator'
@@ -38,38 +33,50 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
   }
 
   return (
-    <div className="flex w-full flex-col rounded-3xl border border-white bg-white p-5 shadow-[0_24px_50px_-20px_rgba(34,50,82,0.25)] sm:p-6">
-      <div className="flex items-start gap-3">
-        <span className="relative shrink-0">
-          <img
-            src={LARA_AVATAR_URL}
-            alt="Lara"
-            className="h-11 w-11 rounded-full object-cover ring-2 ring-brand-gold/40"
-          />
-          <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-400" />
-        </span>
-        <div>
-          <h2 className="text-base font-semibold text-brand-navy">
-            {getGreeting()}, I'm Lara{' '}
-            <motion.span
-              className="inline-block origin-[70%_70%]"
-              animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' }}
-            >
-              👋
-            </motion.span>
-          </h2>
-          <p className="mt-0.5 text-sm text-gray-500">
-            Tell me what you're looking for, and I'll help you find homes, Wispr listings,
-            Rumrs, or buyers.
+    <section className="relative flex w-full flex-col rounded-[28px] border border-line bg-white p-5 shadow-[0_1px_2px_rgba(0,29,73,0.04),0_12px_40px_-24px_rgba(0,29,73,0.18)] sm:p-8">
+      <div className="flex items-center gap-4 sm:gap-6">
+        <img
+          src={LARA_AVATAR_URL}
+          alt="Lara"
+          className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-24 sm:w-24"
+        />
+        <div className="min-w-0">
+          <h1 className="font-serif text-4xl leading-none tracking-tight text-brand-navy sm:text-5xl">
+            Hi, I'm{' '}
+            <img src={laraLogo} alt="lara" className="inline-block h-[1.2em] w-auto align-baseline" />
+            <span className="text-brand-gold">.</span>
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/60 sm:text-[15px]">
+            I can help you find homes, discover Wispr and Rumr opportunities, or find the right
+            buyer for your property. Let's chat about what you're looking for.
           </p>
+        </div>
+
+        <div className="pointer-events-none absolute right-8 top-7 hidden -rotate-[8deg] text-right xl:block">
+          <p className="font-script text-[28px] leading-[0.95] text-brand-navy/80">
+            More possibilities
+            <br />
+            at home.
+          </p>
+          <svg viewBox="0 0 120 12" className="ml-auto mt-1 h-3 w-28 text-brand-gold" aria-hidden>
+            <path
+              d="M2 9 C 30 3, 70 2, 118 5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </svg>
         </div>
       </div>
 
-      <div ref={scrollRef} className="mt-5 flex max-h-80 flex-col overflow-y-auto pr-1">
+      <div
+        ref={scrollRef}
+        className="mt-6 flex max-h-[320px] min-h-[120px] flex-col overflow-y-auto pr-1"
+      >
         {messages.length === 0 && !isTyping && (
-          <p className="py-6 text-center text-sm text-gray-400">
-            Say hello, or tap a quick action below to get started ✨
+          <p className="m-auto py-6 text-center text-sm text-brand-navy/40">
+            Say hello, or pick one of the options below to get started.
           </p>
         )}
         <AnimatePresence initial={false}>
@@ -79,10 +86,10 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
               <motion.div
                 key={message.id}
                 layout
-                initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className={i === 0 ? '' : showAvatar ? 'mt-3' : 'mt-1'}
+                className={i === 0 ? '' : showAvatar ? 'mt-4' : 'mt-1.5'}
               >
                 <MessageBubble message={message} showAvatar={showAvatar} />
               </motion.div>
@@ -91,11 +98,11 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
           {isTyping && (
             <motion.div
               key="typing"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className={messages.length === 0 ? '' : 'mt-3'}
+              className={messages.length === 0 ? '' : 'mt-4'}
             >
               <TypingIndicator />
             </motion.div>
@@ -103,43 +110,41 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-5 -mx-5 px-5 sm:-mx-6 sm:px-6">
+      <div className="mt-6">
         <QuickActions actions={quickActions} onSelect={handleQuickAction} />
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5">
-        <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1.5 pl-4 pr-1.5 transition focus-within:border-brand-gold/40 focus-within:ring-4 focus-within:ring-brand-gold/10">
+      <form onSubmit={handleSubmit} className="mt-4">
+        <div className="flex items-center gap-3 rounded-full border border-line bg-white py-2 pl-5 pr-2 transition focus-within:border-brand-navy/20 focus-within:shadow-[0_0_0_4px_rgba(0,29,73,0.04)]">
           <button
             type="button"
-            className="shrink-0 text-gray-400 hover:text-gray-600"
+            className="shrink-0 text-brand-navy/40 transition-colors hover:text-brand-navy"
             aria-label="Attach file"
           >
-            <Paperclip size={18} />
+            <Paperclip size={18} strokeWidth={1.75} />
           </button>
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             type="text"
-            placeholder="Ask Lara anything..."
-            className="min-w-0 flex-1 bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400"
+            placeholder="Ask Lara anything — find homes, explore Wispr and Rumr opportunities, or find the right buyer..."
+            className="min-w-0 flex-1 bg-transparent text-[14px] text-brand-navy outline-none placeholder:text-brand-navy/35"
           />
           <motion.button
             type="submit"
             disabled={!draft.trim()}
-            whileHover={draft.trim() ? { scale: 1.05 } : undefined}
-            whileTap={draft.trim() ? { scale: 0.95 } : undefined}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white shadow-sm transition-colors disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+            whileTap={draft.trim() ? { scale: 0.94 } : undefined}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white transition-colors disabled:cursor-not-allowed disabled:bg-canvas disabled:text-brand-navy/30"
             aria-label="Send message"
           >
-            <Send size={16} />
+            <ArrowUp size={18} />
           </motion.button>
         </div>
       </form>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-gray-400">
-        <Lock size={12} />
-        Wispr and Rumr listings may have limited details until requested.
+      <p className="mt-3 text-center text-[11px] text-brand-navy/35">
+        Lara can make mistakes. Please verify important information.
       </p>
-    </div>
+    </section>
   )
 }

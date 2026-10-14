@@ -12,26 +12,35 @@ export type ChatMessage = {
   id: string
   sender: 'lara' | 'user'
   text: string
+  time?: string
+}
+
+export function timeLabel(date = new Date()): string {
+  return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
 }
 
 export const initialMessages: ChatMessage[] = [
   {
     id: 'm1',
+    time: '10:24 AM',
     sender: 'user',
     text: "I'm looking for a 3-bedroom home near the coast — open to Wispr or Rumr options.",
   },
   {
     id: 'm2',
+    time: '10:24 AM',
     sender: 'lara',
     text: 'Got it. Do you have a budget or a preferred area?',
   },
   {
     id: 'm3',
+    time: '10:25 AM',
     sender: 'user',
     text: 'Orange County or San Diego. Budget around $1.5M.',
   },
   {
     id: 'm4',
+    time: '10:25 AM',
     sender: 'lara',
     text: "Perfect — I'll check both Wispr listings and upcoming Rumrs that fit.",
   },
@@ -48,9 +57,7 @@ export const quickActions: QuickAction[] = [
   { id: 'rumr-buyer', label: 'Rumr buyer', icon: 'help' },
   { id: 'find-buyer', label: 'Find a buyer', icon: 'users' },
   { id: 'sell-wispr', label: 'Sell via Wispr', icon: 'home' },
-  { id: 'show-rumr', label: 'See Rumrs', icon: 'flame' },
   { id: 'explore-neighborhoods', label: 'Explore neighborhoods', icon: 'pin' },
-  { id: 'surprise-me', label: 'Surprise me', icon: 'sparkles' },
 ]
 
 const QUICK_ACTION_REPLIES: Record<string, string> = {
@@ -293,10 +300,11 @@ export type MapPin = {
 }
 
 export const mapPins: MapPin[] = [
-  { id: 'pin1', top: '26%', left: '40%', propertyId: 'p1' },
-  { id: 'pin2', top: '50%', left: '24%', propertyId: 'p2' },
-  { id: 'pin3', top: '64%', left: '60%', propertyId: 'p3' },
-  { id: 'pin4', top: '78%', left: '40%', propertyId: 'p2' },
+  { id: 'pin1', top: '42%', left: '27%', propertyId: 'p1' },
+  { id: 'pin2', top: '64%', left: '60%', propertyId: 'p2' },
+  { id: 'pin3', top: '50%', left: '42%', propertyId: 'p3' },
+  { id: 'pin4', top: '36%', left: '78%', propertyId: 'p4' },
+  { id: 'pin5', top: '32%', left: '45%', propertyId: 'p5' },
 ]
 
 export type ChatThread = {

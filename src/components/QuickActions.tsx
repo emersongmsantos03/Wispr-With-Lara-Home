@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Flame, HelpCircle, Home, Lock, MapPinned, Sparkles, Users } from 'lucide-react'
+import { Flame, HelpCircle, Home, Lock, MapPin, Sparkles, Users } from 'lucide-react'
 import type { QuickAction } from '../data/mockData'
 
 const ICONS = {
@@ -8,28 +8,19 @@ const ICONS = {
   users: Users,
   home: Home,
   flame: Flame,
-  pin: MapPinned,
+  pin: MapPin,
   sparkles: Sparkles,
 } as const
 
-const STYLES: Record<QuickAction['icon'], string> = {
-  lock: 'bg-brand-navy/15 text-brand-navy',
-  help: 'bg-brand-gold/15 text-brand-gold',
-  users: 'bg-brand-purple/15 text-brand-purple',
-  home: 'bg-brand-navy/15 text-brand-navy',
-  flame: 'bg-brand-gold/15 text-brand-gold',
-  pin: 'bg-brand-green/15 text-brand-green',
-  sparkles: 'bg-cyan-100 text-cyan-500',
-}
-
-const CHIP_STYLES: Record<QuickAction['icon'], string> = {
-  lock: 'bg-brand-navy/5 border-brand-navy/15 hover:border-brand-navy/40',
-  help: 'bg-brand-gold/5 border-brand-gold/15 hover:border-brand-gold/40',
-  users: 'bg-brand-purple/5 border-brand-purple/15 hover:border-brand-purple/40',
-  home: 'bg-brand-navy/5 border-brand-navy/15 hover:border-brand-navy/40',
-  flame: 'bg-brand-gold/5 border-brand-gold/15 hover:border-brand-gold/40',
-  pin: 'bg-brand-green/5 border-brand-green/15 hover:border-brand-green/40',
-  sparkles: 'bg-cyan-50 border-cyan-100 hover:border-cyan-300',
+// Soft tint per action: background, icon color, hover border.
+const TINTS: Record<QuickAction['icon'], string> = {
+  lock: 'bg-[#f1f4f9] text-brand-navy hover:border-brand-navy/20',
+  help: 'bg-[#faf5ec] text-brand-gold hover:border-brand-gold/30',
+  users: 'bg-[#f0f6f2] text-brand-green hover:border-brand-green/30',
+  home: 'bg-[#f4f2fa] text-brand-purple hover:border-brand-purple/30',
+  flame: 'bg-[#faf5ec] text-brand-gold hover:border-brand-gold/30',
+  pin: 'bg-[#f1f4f9] text-brand-navy hover:border-brand-navy/20',
+  sparkles: 'bg-[#f4f2fa] text-brand-purple hover:border-brand-purple/30',
 }
 
 type Props = {
@@ -39,7 +30,7 @@ type Props = {
 
 export default function QuickActions({ actions, onSelect }: Props) {
   return (
-    <div className="no-scrollbar -mb-1 flex gap-2 overflow-x-auto pb-1">
+    <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-5">
       {actions.map((action, i) => {
         const Icon = ICONS[action.icon]
         return (
@@ -47,25 +38,14 @@ export default function QuickActions({ actions, onSelect }: Props) {
             key={action.id}
             type="button"
             onClick={() => onSelect(action)}
-            initial="rest"
-            animate="visible"
-            whileHover="hover"
-            whileTap={{ scale: 0.96 }}
-            variants={{
-              rest: { opacity: 0, y: 6 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.3, delay: i * 0.05 } },
-              hover: { scale: 1.04, y: -1 },
-            }}
-            className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors ${CHIP_STYLES[action.icon]}`}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: i * 0.04 }}
+            whileTap={{ scale: 0.97 }}
+            className={`flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent px-4 py-3 text-[13px] font-medium transition-colors ${TINTS[action.icon]}`}
           >
-            <motion.span
-              variants={{ rest: { rotate: 0, scale: 1 }, hover: { rotate: -10, scale: 1.1 } }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${STYLES[action.icon]}`}
-            >
-              <Icon size={12} />
-            </motion.span>
-            {action.label}
+            <Icon size={16} strokeWidth={1.75} className="shrink-0" />
+            <span className="text-brand-navy/80">{action.label}</span>
           </motion.button>
         )
       })}

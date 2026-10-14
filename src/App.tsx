@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ChatCard from './components/ChatCard'
 import Header from './components/Header'
-import Hero from './components/Hero'
 import MatchesSection from './components/MatchesSection'
 import Sidebar from './components/Sidebar'
 import {
   createThread,
   getLaraReply,
   initialThreads,
+  timeLabel,
   type ChatMessage,
   type ChatThread,
 } from './data/mockData'
@@ -31,7 +31,12 @@ function App() {
     if (!trimmed) return
 
     const threadId = activeThreadId
-    const userMessage: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text: trimmed }
+    const userMessage: ChatMessage = {
+      id: `u-${Date.now()}`,
+      sender: 'user',
+      text: trimmed,
+      time: timeLabel(),
+    }
 
     setThreads((prev) =>
       prev.map((t) =>
@@ -52,7 +57,13 @@ function App() {
       setThreads((prev) =>
         prev.map((t) =>
           t.id === threadId
-            ? { ...t, messages: [...t.messages, { id: `l-${Date.now()}`, sender: 'lara', text: replyText }] }
+            ? {
+                ...t,
+                messages: [
+                  ...t.messages,
+                  { id: `l-${Date.now()}`, sender: 'lara', text: replyText, time: timeLabel() },
+                ],
+              }
             : t,
         ),
       )
@@ -60,7 +71,7 @@ function App() {
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-white">
+    <div className="flex h-screen w-full overflow-hidden bg-canvas">
       <Sidebar
         threads={threads}
         activeThreadId={activeThreadId}
@@ -71,24 +82,29 @@ function App() {
       <div className="relative flex min-w-0 flex-1 flex-col">
         <Header />
 
-        <main className="relative flex-1 overflow-y-auto bg-[#fdfaf6]">
-          <Hero>
-            <ChatCard
-              key={activeThread.id}
-              messages={activeThread.messages}
-              isTyping={typingThreadId === activeThread.id}
-              onSend={handleSend}
-            />
-          </Hero>
+        <main className="relative flex-1 overflow-y-auto">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-5 sm:px-6 lg:py-6">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+            >
+              <ChatCard
+                key={activeThread.id}
+                messages={activeThread.messages}
+                isTyping={typingThreadId === activeThread.id}
+                onSend={handleSend}
+              />
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
-            className="mt-10"
-          >
-            <MatchesSection />
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
+            >
+              <MatchesSection onExplore={(area) => handleSend(`Tell me about ${area}`)} />
+            </motion.div>
+          </div>
         </main>
       </div>
     </div>
