@@ -41,11 +41,11 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
           className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-24 sm:w-24"
         />
         <div className="min-w-0">
-          <h1 className="font-serif text-4xl leading-none tracking-tight text-brand-navy sm:text-5xl">
+          <h2 className="font-serif text-4xl leading-none tracking-tight text-brand-navy sm:text-5xl">
             Hi, I'm{' '}
             <img src={laraLogo} alt="lara" className="inline-block h-[1.2em] w-auto align-baseline" />
             <span className="text-brand-gold">.</span>
-          </h1>
+          </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-navy/60 sm:text-[15px]">
             I can help you find homes, discover Wispr and Rumr opportunities, or find the right
             buyer for your property. Let's chat about what you're looking for.

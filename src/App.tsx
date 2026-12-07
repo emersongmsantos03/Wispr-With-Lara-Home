@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import ChatCard from './components/ChatCard'
 import Header from './components/Header'
@@ -19,6 +19,12 @@ function App() {
   const [typingThreadId, setTypingThreadId] = useState<string | null>(null)
 
   const activeThread = threads.find((t) => t.id === activeThreadId) ?? threads[0]
+  const chatRef = useRef<HTMLDivElement>(null)
+
+  function askLara(text: string) {
+    handleSend(text)
+    chatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   function handleNewChat() {
     const thread = createThread()
@@ -89,20 +95,23 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
             >
+              <MatchesSection onAskLara={askLara} />
+            </motion.div>
+
+            <motion.div
+              ref={chatRef}
+              id="lara-chat"
+              className="scroll-mt-5 pb-6"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
+            >
               <ChatCard
                 key={activeThread.id}
                 messages={activeThread.messages}
                 isTyping={typingThreadId === activeThread.id}
                 onSend={handleSend}
               />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
-            >
-              <MatchesSection onExplore={(area) => handleSend(`Tell me about ${area}`)} />
             </motion.div>
           </div>
         </main>

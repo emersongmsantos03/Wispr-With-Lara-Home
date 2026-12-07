@@ -1,100 +1,98 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, Search } from 'lucide-react'
-import { moreProperties, properties, type Property } from '../data/mockData'
+import { AnimatePresence } from 'framer-motion'
+import { ArrowDown, Search } from 'lucide-react'
+import { LARA_AVATAR_URL, moreProperties, properties, type Property } from '../data/mockData'
 import MatchesMap from './MatchesMap'
 import PropertyCard from './PropertyCard'
 
 const allProperties = [...properties, ...moreProperties]
 
 type Props = {
-  onExplore: (area: string) => void
+  onAskLara: (text: string) => void
 }
 
-export default function MatchesSection({ onExplore }: Props) {
-  const [showAll, setShowAll] = useState(false)
+export default function MatchesSection({ onAskLara }: Props) {
   const [highlightedPropertyId, setHighlightedPropertyId] = useState<string | null>(null)
-  const [toast, setToast] = useState<string | null>(null)
   const [query, setQuery] = useState('')
 
-  const visibleProperties: Property[] = showAll ? allProperties : properties
-
   function handleRequest(property: Property) {
-    setToast(`Request sent for "${property.title}" — Lara will follow up shortly.`)
-    window.setTimeout(() => setToast(null), 3200)
+    const city = property.locationLabel.split(',')[0]
+    onAskLara(`Tell me more about ${property.title} in ${city} (${property.price})`)
   }
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
     if (!query.trim()) return
-    onExplore(query.trim())
+    onAskLara(`I'm looking for homes in ${query.trim()}`)
     setQuery('')
   }
 
   return (
-    <section className="grid grid-cols-1 gap-5 pb-6 lg:grid-cols-[1fr_1.3fr]">
-      <div className="flex flex-col rounded-[24px] border border-line bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-[15px] font-semibold text-brand-navy">Explore the area</h2>
-          <form onSubmit={handleSearch} className="sm:w-64">
-            <label className="flex items-center gap-2 rounded-full bg-canvas px-3.5 py-2 text-brand-navy/40 focus-within:text-brand-navy/60">
-              <Search size={14} className="shrink-0" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                type="text"
-                placeholder="Search by city or neighborhood"
-                className="min-w-0 flex-1 bg-transparent text-[12.5px] text-brand-navy outline-none placeholder:text-brand-navy/40"
-              />
-            </label>
-          </form>
+    <section className="rounded-[28px] border border-line bg-white p-4 shadow-[0_1px_2px_rgba(0,29,73,0.04),0_12px_40px_-24px_rgba(0,29,73,0.18)] sm:p-5">
+      <div className="flex flex-col gap-4 px-1 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-serif text-3xl leading-tight tracking-tight text-brand-navy sm:text-4xl">
+            Find your next home<span className="text-brand-gold">.</span>
+          </h1>
+          <p className="mt-1 text-sm text-brand-navy/60">
+            Search homes near you, including private &amp; off-market listings you won't find anywhere else.
+          </p>
         </div>
-        <div className="mt-4 h-64 lg:h-auto lg:min-h-[240px] lg:flex-1">
+
+        <form onSubmit={handleSearch} className="w-full lg:w-[380px]">
+          <label className="flex items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-4 pr-1.5 text-brand-navy/40 transition focus-within:border-brand-navy/20 focus-within:text-brand-navy/60 focus-within:shadow-[0_0_0_4px_rgba(0,29,73,0.04)]">
+            <Search size={16} className="shrink-0" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              type="text"
+              placeholder="City, neighborhood or ZIP"
+              className="min-w-0 flex-1 bg-transparent text-[14px] text-brand-navy outline-none placeholder:text-brand-navy/40"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-brand-navy px-4 py-2 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
+            >
+              Search
+            </button>
+          </label>
+        </form>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:h-[clamp(340px,calc(100vh-320px),540px)] lg:grid-cols-[1.45fr_1fr]">
+        <div className="relative h-72 sm:h-80 lg:h-full">
           <MatchesMap highlightedPropertyId={highlightedPropertyId} onHoverPin={setHighlightedPropertyId} />
+
+          <a
+            href="#lara-chat"
+            className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3.5 text-[12.5px] font-medium text-brand-navy shadow-md transition-transform hover:-translate-y-0.5"
+          >
+            <img src={LARA_AVATAR_URL} alt="" className="h-7 w-7 rounded-full object-cover" />
+            Not seeing it? Ask Lara
+            <ArrowDown size={14} className="text-brand-navy/50" />
+          </a>
+        </div>
+
+        <div className="flex min-h-0 flex-col">
+          <h2 className="px-1 text-[14px] font-semibold text-brand-navy">
+            {allProperties.length} homes · private &amp; off-market
+          </h2>
+
+          <div className="mt-3 grid min-h-0 flex-1 grid-cols-2 content-start gap-3 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-2">
+            <AnimatePresence initial={false}>
+              {allProperties.map((property) => (
+                <PropertyCard
+                  key={property.id}
+                  property={property}
+                  isHighlighted={property.id === highlightedPropertyId}
+                  onHover={setHighlightedPropertyId}
+                  onRequest={handleRequest}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
-
-      <div className="rounded-[24px] border border-line bg-white p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-[15px] font-semibold text-brand-navy">Private &amp; off-market opportunities</h2>
-          <button
-            type="button"
-            onClick={() => setShowAll((v) => !v)}
-            className="shrink-0 whitespace-nowrap text-[13px] font-medium text-brand-navy/60 transition-colors hover:text-brand-navy"
-          >
-            {showAll ? 'Show less' : 'View all'}
-          </button>
-        </div>
-
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <AnimatePresence initial={false}>
-            {visibleProperties.map((property) => (
-              <PropertyCard
-                key={property.id}
-                property={property}
-                isHighlighted={property.id === highlightedPropertyId}
-                onHover={setHighlightedPropertyId}
-                onRequest={handleRequest}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-brand-navy px-4 py-2.5 text-sm text-white shadow-lg"
-          >
-            <CheckCircle2 size={16} className="shrink-0 text-emerald-300" />
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }
