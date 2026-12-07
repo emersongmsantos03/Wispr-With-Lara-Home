@@ -70,13 +70,17 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
         </div>
       </div>
 
+      <div className="mt-6">
+        <QuickActions actions={quickActions} onSelect={handleQuickAction} />
+      </div>
+
       <div
         ref={scrollRef}
         className="mt-6 flex max-h-[320px] min-h-[120px] flex-col overflow-y-auto pr-1"
       >
         {messages.length === 0 && !isTyping && (
           <p className="m-auto py-6 text-center text-sm text-brand-navy/40">
-            Say hello, or pick one of the options below to get started.
+            Say hello, or pick one of the options above to get started.
           </p>
         )}
         <AnimatePresence initial={false}>
@@ -108,10 +112,6 @@ export default function ChatCard({ messages, isTyping, onSend }: Props) {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      <div className="mt-6">
-        <QuickActions actions={quickActions} onSelect={handleQuickAction} />
       </div>
 
       <form onSubmit={handleSubmit} className="mt-4">

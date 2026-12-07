@@ -49,32 +49,19 @@ export const initialMessages: ChatMessage[] = [
 export type QuickAction = {
   id: string
   label: string
-  icon: 'lock' | 'help' | 'users' | 'home' | 'flame' | 'pin' | 'sparkles'
+  icon: 'key' | 'home'
 }
 
 export const quickActions: QuickAction[] = [
-  { id: 'wispr-buyer', label: 'Wispr buyer', icon: 'lock' },
-  { id: 'rumr-buyer', label: 'Rumr buyer', icon: 'help' },
-  { id: 'find-buyer', label: 'Find a buyer', icon: 'users' },
-  { id: 'sell-wispr', label: 'Sell via Wispr', icon: 'home' },
-  { id: 'explore-neighborhoods', label: 'Explore neighborhoods', icon: 'pin' },
+  { id: 'interested-buying', label: 'Interested in buying?', icon: 'key' },
+  { id: 'open-selling', label: 'Open to selling?', icon: 'home' },
 ]
 
 const QUICK_ACTION_REPLIES: Record<string, string> = {
-  'wispr-buyer':
-    "Love that 🔑 As a Wispr buyer, you're actively searching right now — so I'll prioritize homes with a signed, active agreement in place, ready to move fast on. What's your budget and must-haves?",
-  'rumr-buyer':
-    "No pressure at all 👀 As a Rumr buyer, you're just exploring — nothing's signed, nothing's official, just possibilities. I'll quietly flag anything interesting before it becomes a real listing. What area has your eye?",
-  'find-buyer':
-    "On it! 🤝 Are you hoping to reach Wispr buyers — people actively searching and ready now — or is it fine to also surface Rumr buyers who might bite later? Share the address or neighborhood and your target price to get started.",
-  'sell-wispr':
-    "Smart move 🔒 A Wispr means we have a signed agreement in place — your home is shared advisor-to-advisor with a real, committed listing. Never posted publicly, no strangers wandering through open houses. Want a quiet, anonymous valuation first?",
-  'show-rumr':
-    "These are my favorite ones 😉 Rumrs are just possibilities — no contract signed yet, nothing official, they may or may not ever become a real listing. Want me to filter by city or price range?",
-  'explore-neighborhoods':
-    "Happy to be your guide 🗺️ Which area are you curious about — schools, walkability, or investment growth? I can break it down for you.",
-  'surprise-me':
-    "Ooh, I like this energy ✨ Here's a hidden gem: a quiet 3-bed craftsman two blocks from the coast — right now it's just a Rumr, but the owner's warming up to the idea. Want me to keep you posted?",
+  'interested-buying':
+    "Exciting! 🔑 Quick question first — are you actively searching right now (that makes you a Wispr buyer), or just curious about what's out there (a Rumr buyer)? Either way, I'll tailor what I show you.",
+  'open-selling':
+    "Love that you're open to it 🏠 We can keep it quiet — as a Wispr, your home is shared advisor-to-advisor with the right buyers and never posted publicly. Want a private, no-obligation estimate of what buyers might offer?",
 }
 
 const KEYWORD_REPLIES: { keywords: string[]; reply: string }[] = [
